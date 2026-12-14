@@ -1,0 +1,23 @@
+@base = http://localhost:3030/api/turruter
+
+### Alle turruter
+GET {{base}}
+
+### Opprett og bruk responsens ID i de neste kallene
+# @name opprett
+POST {{base}}
+Content-Type: application/json
+
+{"navn":"Testtur","omrade":"Telemark","grad":"lett","km":4.5}
+
+### Les én
+GET {{base}}/{{opprett.response.body.$.id}}
+
+### Oppdater
+PUT {{base}}/{{opprett.response.body.$.id}}
+Content-Type: application/json
+
+{"navn":"Testtur via utsiktspunktet","omrade":"Telemark","grad":"middels","km":6}
+
+### Slett
+DELETE {{base}}/{{opprett.response.body.$.id}}
